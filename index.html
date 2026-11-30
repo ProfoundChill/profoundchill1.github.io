@@ -18,7 +18,7 @@ html,body{height:100%;overflow:hidden}
 body{background:var(--bg);color:var(--text);font-family:'DM Mono',monospace;font-size:13px;display:flex}
 
 /* ── SIDEBAR ── */
-#sidebar{width:200px;flex-shrink:0;background:var(--surface);border-right:1px solid var(--border);display:flex;flex-direction:column;overflow-y:auto;height:100vh;position:sticky;top:0}
+#sidebar{width:205px;flex-shrink:0;background:var(--surface);border-right:1px solid var(--border);display:flex;flex-direction:column;overflow-y:auto;height:100vh;position:sticky;top:0}
 .sb-logo{padding:20px 18px 16px;border-bottom:1px solid var(--border)}
 .sb-logo-title{font-family:'Syne',sans-serif;font-size:15px;font-weight:800;letter-spacing:-.02em;color:var(--gold)}
 .sb-logo-sub{font-size:9px;color:var(--muted);margin-top:3px;letter-spacing:.1em;text-transform:uppercase}
@@ -41,6 +41,10 @@ body{background:var(--bg);color:var(--text);font-family:'DM Mono',monospace;font
 .panel.active{display:block}
 @keyframes fadeIn{from{opacity:0;transform:translateY(2px)}to{opacity:1;transform:translateY(0)}}
 
+.sec-hd{margin-bottom:16px}
+.sec-hd h2{font-family:'Syne',sans-serif;font-size:18px;font-weight:800}
+.sec-hd p{font-size:12px;color:var(--muted);margin-top:4px}
+
 .card{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:18px;margin-bottom:16px}
 .card-hd{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}
 .card-title{font-family:'Syne',sans-serif;font-size:12px;font-weight:700;letter-spacing:.02em;display:flex;align-items:center;gap:7px}
@@ -56,11 +60,20 @@ body{background:var(--bg);color:var(--text);font-family:'DM Mono',monospace;font
 .chk-lbl{font-size:12px;flex:1}
 
 .log-area{width:100%;background:var(--surface2);border:1px solid var(--border);border-radius:8px;color:var(--text);font-family:'DM Mono',monospace;font-size:12px;padding:10px;resize:none;outline:none;min-height:70px}
-.txt-in{background:var(--surface2);border:1px solid var(--border);border-radius:6px;color:var(--text);font-family:'DM Mono',monospace;font-size:12px;padding:6px 9px;outline:none;width:100%}
-.btn{font-family:'Syne',sans-serif;font-size:10px;font-weight:700;padding:6px 13px;border-radius:6px;cursor:pointer;border:none}
+.txt-in{background:var(--surface2);border:1px solid var(--border);border-radius:6px;color:var(--text);font-family:'DM Mono',monospace;font-size:12px;padding:8px 10px;outline:none;width:100%;transition:border-color .15s}
+.txt-in:focus{border-color:var(--gold)}
+.txt-in.err{border-color:#e06c6c}
+.txt-in.ok{border-color:var(--green)}
+.btn{font-family:'Syne',sans-serif;font-size:10px;font-weight:700;padding:7px 14px;border-radius:6px;cursor:pointer;border:none;transition:opacity .15s}
+.btn:hover{opacity:.9}
 .btn-gold{background:var(--gold);color:var(--bg)}
 .btn-ghost{background:var(--surface2);color:var(--text);border:1px solid var(--border)}
 .btn-ghost:hover{border-color:var(--gold)}
+
+.err-msg{font-size:11px;color:#e06c6c;margin-top:5px;display:none}
+.err-msg.show{display:block}
+.ok-msg{font-size:11px;color:var(--green);margin-top:6px;display:none}
+.ok-msg.show{display:block}
 
 .log-entry{background:var(--surface2);border:1px solid var(--border);border-radius:8px;padding:10px;margin-bottom:8px;position:relative}
 .log-time{font-size:9px;color:var(--muted);margin-bottom:4px}
@@ -69,6 +82,7 @@ body{background:var(--bg);color:var(--text);font-family:'DM Mono',monospace;font
 
 .g2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 .g3{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+@media (max-width:768px){.g2,.g3{grid-template-columns:1fr}}
 
 /* ── MATRIX MEMORY TEST BLOCK ── */
 .mem-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;max-width:240px;margin:0 auto}
@@ -95,6 +109,10 @@ body{background:var(--bg);color:var(--text);font-family:'DM Mono',monospace;font
     <div class="nav-item" onclick="nav('history',this)"><div class="nav-dot" style="background:var(--muted)"></div>Past Days Plan</div>
   </div>
   <div class="sb-section">
+    <div class="sb-label">Class Demo</div>
+    <div class="nav-item" onclick="nav('webdemo',this)"><div class="nav-dot" style="background:var(--gold)"></div>E-Business Input Demo</div>
+  </div>
+  <div class="sb-section">
     <div class="sb-label">Neuro & Wisdom</div>
     <div class="nav-item" onclick="nav('cognitive',this)"><div class="nav-dot" style="background:var(--purple)"></div>Cognitive Lab</div>
   </div>
@@ -112,6 +130,67 @@ body{background:var(--bg);color:var(--text);font-family:'DM Mono',monospace;font
   <div class="topbar">
     <div class="tb-left"><strong id="tb-date">—</strong><span id="tb-time"></span></div>
     <div class="tb-right"><span class="day-pill" id="tb-pill">—</span></div>
+  </div>
+
+  <!-- ══════ E-BUSINESS INPUT DEMO (BEGINNER FRIENDLY) ══════ -->
+  <div id="panel-webdemo" class="panel">
+    <div class="sec-hd">
+      <h2 style="color:var(--gold)">Simple Webpage & Input Check Demo</h2>
+      <p>Static HTML shows text on screen; adding simple JavaScript checks what the user types before accepting it.</p>
+    </div>
+
+    <div class="card">
+      <div class="card-hd">
+        <div class="card-title">🔢 Number Field & Input Check Example</div>
+      </div>
+      <p class="text-xs text-neutral-400 mb-4">
+        Try typing letters (like <code class="text-neutral-200">abc</code>), symbols, or an out-of-range number into the boxes below to see friendly error messages appear right away.
+      </p>
+
+      <form id="ebizDemoForm" novalidate class="space-y-4 max-w-xl">
+        <div>
+          <label for="qtyInput" class="block text-xs font-bold mb-1">Order Quantity (Whole Numbers Only, 1–99)</label>
+          <input id="qtyInput" type="text" inputmode="numeric" class="txt-in" placeholder="Example: 5">
+          <div id="qtyError" class="err-msg">You cannot put letters, decimals, or symbols here—please enter a whole number from 1 to 99.</div>
+        </div>
+
+        <div>
+          <label for="priceInput" class="block text-xs font-bold mb-1">Unit Price in CAD (Number Greater Than 0)</label>
+          <input id="priceInput" type="text" inputmode="decimal" class="txt-in" placeholder="Example: 24.99">
+          <div id="priceError" class="err-msg">Please enter a valid number greater than 0 (for example, 24.99).</div>
+        </div>
+
+        <div class="p-3 rounded bg-surface2 border border-neutral-800 text-xs flex justify-between items-center">
+          <span class="text-neutral-400">Live Order Total Preview:</span>
+          <strong id="liveTotal" style="color:var(--gold)">$0.00 CAD</strong>
+        </div>
+
+        <div class="flex gap-2">
+          <button type="submit" class="btn btn-gold">Check & Calculate</button>
+          <button type="button" class="btn btn-ghost" onclick="resetDemoForm()">Clear</button>
+        </div>
+
+        <div id="demoSuccess" class="ok-msg">Looks good! Both number fields are valid and your total is calculated above.</div>
+      </form>
+    </div>
+
+    <div class="card">
+      <div class="card-hd"><div class="card-title">🪜 Static vs. Semi-Dynamic (Beginner Guide)</div></div>
+      <div class="g2 text-xs">
+        <div class="p-3 rounded bg-surface2 border border-neutral-800">
+          <div class="font-bold mb-1" style="color:var(--blue)">1. Static Webpage (HTML + CSS)</div>
+          <p class="text-neutral-400 leading-relaxed">
+            Displays fixed headings, labels, and layouts in the browser. Great for brochures, product info pages, and basic business profiles.
+          </p>
+        </div>
+        <div class="p-3 rounded bg-surface2 border border-neutral-800">
+          <div class="font-bold mb-1" style="color:var(--green)">2. Semi-Dynamic Webpage (+ JavaScript)</div>
+          <p class="text-neutral-400 leading-relaxed">
+            Reacts to user actions in real time—such as warning when someone types letters into a number box or calculating an order subtotal on the spot.
+          </p>
+        </div>
+      </div>
+    </div>
   </div>
 
   <!-- ══════ DASHBOARD ══════ -->
@@ -139,12 +218,10 @@ body{background:var(--bg);color:var(--text);font-family:'DM Mono',monospace;font
     <div id="history-entries"></div>
   </div>
 
-  <!-- ══════ COGNITIVE LAB (NEW ENGINE) ══════ -->
+  <!-- ══════ COGNITIVE LAB ══════ -->
   <div id="panel-cognitive" class="panel">
     <div class="sec-hd"><h2 class="c-purple" style="color:var(--purple)">Cognitive Engineering Lab</h2><p>Mitigate neurological degradation. Synthesize hyper-literacy and stoic mental control.</p></div>
-    
     <div class="g2 mb-4">
-      <!-- Weekly Rotational Topic System -->
       <div class="card">
         <div class="card-hd"><div class="card-title" style="color:var(--purple)">🧠 Weekly Rotational Intelligence Syllabus</div></div>
         <div class="p-3 bg-surface2 border border-neutral-800 rounded">
@@ -157,7 +234,6 @@ body{background:var(--bg);color:var(--text);font-family:'DM Mono',monospace;font
         <button class="btn btn-ghost mt-2 w-full" onclick="addSectionLog('cog','cog-study-inp','cog-log')">Save Wisdom Entry</button>
       </div>
 
-      <!-- Spatial/Working Memory Matrix Game -->
       <div class="card">
         <div class="card-hd"><div class="card-title" style="color:var(--purple)">🧩 Neuro-Plasticity Spatial Matrix Test</div></div>
         <p class="text-[11px] text-neutral-400 mb-3">Forces spatial alignment retention to forge synapses and enhance immediate processing speed.</p>
@@ -173,7 +249,7 @@ body{background:var(--bg);color:var(--text);font-family:'DM Mono',monospace;font
     <div class="card"><div class="card-hd"><div class="card-title">📖 Intelligence Retention Logs</div><div id="cog-log"></div></div></div>
   </div>
 
-  <!-- ══════ FRENCH ENGINE (EXPANDED CONJUGATIONS) ══════ -->
+  <!-- ══════ FRENCH ENGINE ══════ -->
   <div id="panel-french" class="panel">
     <div class="sec-hd"><h2>French Output Sandbox</h2><p>Active unscripted processing over passive acquisition.</p></div>
     <div class="card" style="border-color: var(--blue)">
@@ -190,7 +266,6 @@ body{background:var(--bg);color:var(--text);font-family:'DM Mono',monospace;font
       </div>
     </div>
 
-    <!-- Tense Dropdowns Reference Matrix -->
     <div class="card">
       <div class="card-hd"><div class="card-title">📁 Tense Matrix: 12 Structural Verbs (Click to Drill)</div></div>
       <div class="space-y-1" id="verbs-accordion-box"></div>
@@ -204,11 +279,9 @@ body{background:var(--bg);color:var(--text);font-family:'DM Mono',monospace;font
     </div>
   </div>
 
-  <!-- ══════ BODY MASTERY (BIOMETRICS + REFS) ══════ -->
+  <!-- ══════ BODY MASTERY ══════ -->
   <div id="panel-physical" class="panel">
     <div class="sec-hd"><h2>Body Mastery Blueprint</h2><p>Integrated biometric tracking and progression mechanics.</p></div>
-    
-    <!-- Biometrics Input Track -->
     <div class="card border border-emerald-900/40">
       <div class="card-hd"><div class="card-title text-emerald-400">⚖️ Daily Physical Metrics & Profile Capture</div></div>
       <div class="g3 items-end">
@@ -229,7 +302,6 @@ body{background:var(--bg);color:var(--text);font-family:'DM Mono',monospace;font
       </div>
     </div>
 
-    <!-- Curated Goal Maps -->
     <div class="card">
       <div class="card-hd"><div class="card-title">🛠️ Structural Training Matrices</div></div>
       <div class="space-y-3 text-xs" id="exercise-blueprints-box"></div>
@@ -280,7 +352,6 @@ body{background:var(--bg);color:var(--text);font-family:'DM Mono',monospace;font
     </div>
     <div class="grid grid-cols-2 md:grid-cols-4 gap-3 mt-4" id="vault-masonry"></div>
   </div>
-
 </div>
 
 <!-- ═══ LIGHTBOX ═══ -->
@@ -295,6 +366,93 @@ body{background:var(--bg);color:var(--text);font-family:'DM Mono',monospace;font
 </div>
 
 <script>
+// ═══════════════════════════════════════
+// NAVIGATION & E-BUSINESS INPUT DEMO
+// ═══════════════════════════════════════
+function nav(panelId, el) {
+  document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
+  const target = document.getElementById('panel-' + panelId);
+  if (target) target.classList.add('active');
+  if (el) el.classList.add('active');
+}
+
+const qtyInput = document.getElementById('qtyInput');
+const priceInput = document.getElementById('priceInput');
+const qtyError = document.getElementById('qtyError');
+const priceError = document.getElementById('priceError');
+const liveTotal = document.getElementById('liveTotal');
+const demoSuccess = document.getElementById('demoSuccess');
+const ebizDemoForm = document.getElementById('ebizDemoForm');
+
+function validateQty() {
+  const raw = qtyInput.value.trim();
+  const isWholeNum = /^[0-9]+$/.test(raw);
+  const num = Number(raw);
+  const valid = isWholeNum && num >= 1 && num <= 99;
+  qtyError.classList.toggle('show', !valid && raw !== '');
+  qtyInput.classList.toggle('err', !valid && raw !== '');
+  qtyInput.classList.toggle('ok', valid);
+  return valid;
+}
+
+function validatePrice() {
+  const raw = priceInput.value.trim();
+  const isNum = /^[0-9]+(\.[0-9]{1,2})?$/.test(raw);
+  const num = Number(raw);
+  const valid = isNum && num > 0;
+  priceError.classList.toggle('show', !valid && raw !== '');
+  priceInput.classList.toggle('err', !valid && raw !== '');
+  priceInput.classList.toggle('ok', valid);
+  return valid;
+}
+
+function updateLiveTotal() {
+  const qValid = validateQty();
+  const pValid = validatePrice();
+  if (qValid && pValid) {
+    const total = Number(qtyInput.value.trim()) * Number(priceInput.value.trim());
+    liveTotal.textContent = `$${total.toFixed(2)} CAD`;
+  } else {
+    liveTotal.textContent = '$0.00 CAD';
+  }
+  demoSuccess.classList.remove('show');
+}
+
+qtyInput.addEventListener('input', updateLiveTotal);
+priceInput.addEventListener('input', updateLiveTotal);
+
+ebizDemoForm.addEventListener('submit', function (e) {
+  e.preventDefault();
+  const qValid = validateQty();
+  const pValid = validatePrice();
+  if (!qtyInput.value.trim()) {
+    qtyError.classList.add('show');
+    qtyInput.classList.add('err');
+  }
+  if (!priceInput.value.trim()) {
+    priceError.classList.add('show');
+    priceInput.classList.add('err');
+  }
+  if (qValid && pValid) {
+    updateLiveTotal();
+    demoSuccess.classList.add('show');
+  } else {
+    demoSuccess.classList.remove('show');
+  }
+});
+
+function resetDemoForm() {
+  qtyInput.value = '';
+  priceInput.value = '';
+  qtyError.classList.remove('show');
+  priceError.classList.remove('show');
+  demoSuccess.classList.remove('show');
+  qtyInput.classList.remove('err', 'ok');
+  priceInput.classList.remove('err', 'ok');
+  liveTotal.textContent = '$0.00 CAD';
+}
+
 // ═══════════════════════════════════════
 // SYLLABUS, KINETIC BLUEPRINTS & MATRIX DATA
 // ═══════════════════════════════════════
@@ -316,14 +474,14 @@ const FRENCH_VERB_MATRIX = [
   { v: "Avoir", p: "J'ai, tu as, il a, nous avons, vous avez, ils ont", h: "J'ai eu, tu as eu, il a eu, nous avons eu, vous avez eu, ils ont eu", f: "J'aurai, tu auras, il aura, nous aurons, vous aurez, ils auront" },
   { v: "Faire", p: "Je fais, tu fais, il fait, nous faisons, vous faites, ils font", h: "J'ai fait, tu as fait, il a fait, nous avons fait, vous avez fait, ils ont fait", f: "Je ferai, tu feras, il fera, nous ferons, vous ferez, ils feront" },
   { v: "Pouvoir", p: "Je peux, tu peux, il peut, nous pouvons, vous pouvez, ils peuvent", h: "J'ai pu, tu as pu, il a pu, nous avons pu, vous avez pu, ils ont pu", f: "Je pourrai, tu pourras, il pourra, nous pourrons, vous pourrez, ils pourront" },
-  { v: "Vouloir", p: "Je veux, tu veux, il veut, nous voulons, vous voulez, ils veulent", h: "J'ai vu, tu as vu, il a vu, nous avons vu, vous avez vu, ils ont vu", f: "Je voudrai, tu voudras, il voudra, nous voudrons, vous voudrez, ils voudront" },
+  { v: "Vouloir", p: "Je veux, tu veux, il veut, nous voulons, vous voulez, ils veulent", h: "J'ai voulu, tu as voulu, il a voulu, nous avons voulu, vous avez voulu, ils ont voulu", f: "Je voudrai, tu voudras, il voudra, nous voudrons, vous voudrez, ils voudront" },
   { v: "Savoir", p: "Je sais, tu sais, il sait, nous savons, vous savez, ils savent", h: "J'ai su, tu as su, il a su, nous avons su, vous avez su, ils ont su", f: "Je saurai, tu sauras, il saura, nous saurons, vous saurez, ils sauront" },
   { v: "Devoir", p: "Je dois, tu dois, il doit, nous devons, vous devez, ils doivent", h: "J'ai dû, tu as dû, il a dû, nous avons dû, vous avez dû, ils ont dû", f: "Je devrai, tu devras, il devra, nous devrons, vous devrez, ils devront" },
   { v: "Prendre", p: "Je prends, tu prends, il prend, nous prenons, vous prenez, ils prennent", h: "J'ai pris, tu as pris, il a pris, nous avons pris, vous avez pris, ils ont pris", f: "Je prendrai, tu prendras, il prendra, nous prendrons, vous prendrez, ils prendront" },
-  { v: "Aller", p: "Je vais, tu vais, il va, nous allons, vous allez, ils vont", h: "Je suis allé, tu es allé, il est allé, nous sommes allés, vous êtes allés, ils sont allés", f: "J'irai, tu iras, il ira, nous irons, vous irez, ils iront" },
+  { v: "Aller", p: "Je vais, tu vas, il va, nous allons, vous allez, ils vont", h: "Je suis allé, tu es allé, il est allé, nous sommes allés, vous êtes allés, ils sont allés", f: "J'irai, tu iras, il ira, nous irons, vous irez, ils iront" },
   { v: "Voir", p: "Je vois, tu vois, il voit, nous voyons, vous voyez, ils voient", h: "J'ai vu, tu as vu, il a vu, nous avons vu, vous avez vu, ils ont vu", f: "Je verrai, tu verras, il verra, nous verrons, vous verrez, ils verront" },
   { v: "Mettre", p: "Je mets, tu mets, il met, nous mettons, vous mettez, ils mettent", h: "J'ai mis, tu as mis, il a mis, nous avons mis, vous avez mis, ils ont mis", f: "Je mettrai, tu mettras, il mettra, nous mettrons, vous mettrez, ils mettront" },
-  { v: "Comprendre", p: "Je comprends, tu comprends, il comprend, nous comprenons, vous comprenez, ils comprennent", h: "J'ai compris, tu as compris, il a compris, nous avons compris, vous avez compris, ils ont compris", f: "Je comprendrai, tu comprendras, il comprendra, nous comprendrons, vous comprendrez, ils comprendront" }
+  { v: "Comprendre", p: "Je comprends, tu comprends, il comprend, nous comprenons, vous comprenez, ils comprennent", h: "J'ai compris, tu as compris, il a compris, nous avons compris, vous avez compris, ils ont compris", f: "Je comprendrai, tu comprendras, il comprendra, nous comprenrons, vous comprendrez, ils comprendront" }
 ];
 
 const DAILY_CHECKS = [
@@ -347,13 +505,9 @@ const FRENCH_SUBJECTS = [
   "L'évolution technique de la photographie argentique au numérique"
 ];
 
-// Persistence Utilities
 const S = k => { try { return JSON.parse(localStorage.getItem('oliver_os_'+k)) } catch(e) { return null } };
 const W = (k,v) => { try { localStorage.setItem('oliver_os_'+k, JSON.stringify(v)) } catch(e){} };
-function esc(s){ return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/\n/g,'<br>'); }
 function todayKey(){ const n=new Date(); return `${n.getFullYear()}-${String(n.getMonth()+1).padStart(2,'0')}-${String(n.getDate()).padStart(2,'0')}`; }
-
-let selectedVaultAssetId = null;
 
 function updateTopbar(){
   const now = new Date();
@@ -364,17 +518,10 @@ function updateTopbar(){
   document.getElementById('tb-pill').textContent = `DAY ${Math.max(1, Math.ceil((now - new Date('2026-06-09T00:00:00')) / 86400000))}`;
 }
 
-// ═══════════════════════════════════════
-// CHECKLIST AUTOMATION LAYER
-// ═══════════════════════════════════════
 function getCLState() {
   const today = todayKey();
   const stored = S('cl_state') || { date: today, checks: {} };
   if (stored.date !== today) {
-    const done = DAILY_CHECKS.filter(i => stored.checks[i.id]).length;
-    const snaps = S('snapshots') || {};
-    snaps[stored.date] = Math.round((done / DAILY_CHECKS.length) * 100);
-    W('snapshots', snaps);
     return { date: today, checks: {} };
   }
   return stored;
@@ -410,13 +557,8 @@ function addCentralLog() {
   const logs = S('logs_central') || [];
   logs.unshift({ text, time: new Date().toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'}), date: todayKey(), id: Date.now() });
   W('logs_central', logs); inp.value = '';
-  const s = getCLState(); const done = DAILY_CHECKS.filter(i => s.checks[i.id]).length;
-  const snaps = S('snapshots') || {}; snaps[todayKey()] = Math.round((done / DAILY_CHECKS.length) * 100); W('snapshots', snaps);
 }
 
-// ═══════════════════════════════════════
-// NEUROLOGICAL ENGINE: SPATIAL RETENTION
-// ═══════════════════════════════════════
 let currentSequence = [];
 let playerSequence = [];
 let gameTilesCount = 4;
@@ -437,17 +579,14 @@ function startMemoryGame() {
   buildMemoryMatrix();
   currentSequence = []; playerSequence = [];
   document.getElementById('mem-start-btn').disabled = true;
-  
   while(currentSequence.length < gameTilesCount) {
     const r = Math.floor(Math.random() * 16);
     if(!currentSequence.includes(r)) currentSequence.push(r);
   }
-
   currentSequence.forEach(idx => {
     const cell = document.querySelector(`.mem-cell[data-idx='${idx}']`);
     if(cell) cell.classList.add('active-state');
   });
-
   setTimeout(() => {
     currentSequence.forEach(idx => {
       const cell = document.querySelector(`.mem-cell[data-idx='${idx}']`);
@@ -460,15 +599,14 @@ function startMemoryGame() {
 function handleMemoryClick(idx, cell) {
   if(!currentSequence.length || playerSequence.includes(idx)) return;
   playerSequence.push(idx);
-
   if(currentSequence.includes(idx)) {
     cell.classList.add('success-state');
     if(playerSequence.length === currentSequence.length) {
-      setTimeout(() => { alert("Cognitive Pattern Fully Retained. Synaptic paths clear."); gameTilesCount = Math.min(12, gameTilesCount + 1); document.getElementById('mem-level').textContent = `${gameTilesCount} tiles`; buildMemoryMatrix(); }, 300);
+      setTimeout(() => { alert("Cognitive Pattern Fully Retained."); gameTilesCount = Math.min(12, gameTilesCount + 1); document.getElementById('mem-level').textContent = `${gameTilesCount} tiles`; buildMemoryMatrix(); }, 300);
     }
   } else {
     cell.classList.add('fail-state');
-    setTimeout(() => { alert("Sequence Disruption. Retargeting spatial matrix parameters."); gameTilesCount = Math.max(3, gameTilesCount - 1); document.getElementById('mem-level').textContent = `${gameTilesCount} tiles`; buildMemoryMatrix(); }, 300);
+    setTimeout(() => { alert("Sequence Disruption."); gameTilesCount = Math.max(3, gameTilesCount - 1); document.getElementById('mem-level').textContent = `${gameTilesCount} tiles`; buildMemoryMatrix(); }, 300);
   }
 }
 
@@ -481,9 +619,6 @@ function loadWeeklySyllabus() {
   document.getElementById('daily-topic-exercise').textContent = activeSyllabus.e;
 }
 
-// ═══════════════════════════════════════
-// LINGUISTIC SYSTEM: EXPANDED ACCORDION MATRIX
-// ═══════════════════════════════════════
 function buildFrenchStructuralMatrix() {
   const box = document.getElementById('verbs-accordion-box'); if(!box) return;
   box.innerHTML = FRENCH_VERB_MATRIX.map((item, idx) => `
@@ -493,172 +628,66 @@ function buildFrenchStructuralMatrix() {
         <span class="text-neutral-500 text-xs">Conjugations ▾</span>
       </div>
       <div class="p-3 bg-surface hidden text-xs space-y-2 border-t border-neutral-800 font-mono" id="v-acc-${idx}">
-        <div><span class="text-amber-400 font-bold">[Présent]:</span> ${item.p}</div>
-        <div><span class="text-emerald-400 font-bold">[Passé Composé]:</span> ${item.h}</div>
-        <div><span class="text-indigo-400 font-bold">[Futur Simple]:</span> ${item.f}</div>
+        <div><span class="text-amber-400 font-bold">Présent:</span> ${item.p}</div>
+        <div><span class="text-emerald-400 font-bold">Passé Composé:</span> ${item.h}</div>
+        <div><span class="text-purple-400 font-bold">Futur Simple:</span> ${item.f}</div>
       </div>
     </div>
   `).join('');
 }
 
-// ═══════════════════════════════════════
-// BIOMETRIC AND BLUEPRINT RENDER CORES
-// ═══════════════════════════════════════
-let biometricPhotoBase64 = null;
-
-function handleBiometricPhoto(e) {
-  const file = e.target.files[0]; if(!file) return;
-  const reader = new FileReader();
-  reader.onload = ev => {
-    biometricPhotoBase64 = ev.target.result;
-    document.getElementById('biometric-preview-img').src = biometricPhotoBase64;
-    document.getElementById('biometric-preview-meta').textContent = `Frame loaded: ${(file.size/1024).toFixed(1)} KB`;
-    document.getElementById('biometric-preview-row').classList.remove('hidden');
-  };
-  reader.readAsDataURL(file);
+function generateSubject() {
+  const disp = document.getElementById('subject-display');
+  disp.textContent = FRENCH_SUBJECTS[Math.floor(Math.random() * FRENCH_SUBJECTS.length)];
 }
 
-function saveBiometrics() {
-  const weight = document.getElementById('biometric-weight').value.trim();
-  if(!weight && !biometricPhotoBase64) return;
-  const biometrics = S('biometrics_track') || [];
-  biometrics.unshift({ weight, photo: biometricPhotoBase64, date: todayKey(), timestamp: new Date().toLocaleTimeString() });
-  W('biometrics_track', biometrics);
-  
-  // Also append into physical performance log history
-  const physicalLogs = S('logs_phy') || [];
-  physicalLogs.unshift({ text: `[Biometric Update] Weight: ${weight||'—'} kg. Frame asset logged natively.`, date: todayKey(), time: new Date().toLocaleTimeString(), id: Date.now() });
-  W('logs_phy', physicalLogs);
-  
-  biometricPhotoBase64 = null;
-  document.getElementById('biometric-weight').value = '';
-  document.getElementById('biometric-preview-row').classList.add('hidden');
-  renderSectionLog('phy','phy-log');
+function buildConjunctions() {
+  const box = document.getElementById('conjunctions-box'); if(!box) return;
+  box.innerHTML = CONJUNCTIONS.map(c => `<span class="inline-block mr-2 mb-1 px-2 py-0.5 rounded bg-surface2 border border-neutral-800"><strong class="text-neutral-200">${c.w}</strong> <span class="text-neutral-500">(${c.m})</span></span>`).join('');
 }
 
-function loadTrainingBlueprints() {
-  document.getElementById('exercise-blueprints-box').innerHTML = MOVEMENT_BLUEPRINTS.map(group => `
-    <div class="p-2 bg-surface2 border border-neutral-800 rounded">
-      <div class="font-bold text-emerald-400 mb-1 font-sans">${group.g}</div>
-      <div class="space-y-1">
-        ${group.e.map(ex => `<div><span class="text-neutral-200 font-bold">${ex.n}:</span> <span class="text-neutral-400">${ex.d}</span></div>`).join('')}
-      </div>
+function buildExerciseBlueprints() {
+  const box = document.getElementById('exercise-blueprints-box'); if(!box) return;
+  box.innerHTML = MOVEMENT_BLUEPRINTS.map(g => `
+    <div class="p-3 rounded bg-surface2 border border-neutral-800">
+      <div class="font-bold text-emerald-400 mb-1">${g.g}</div>
+      ${g.e.map(ex => `<div class="mt-1"><span class="font-bold text-neutral-200">${ex.n}:</span> <span class="text-neutral-400">${ex.d}</span></div>`).join('')}
     </div>
   `).join('');
 }
 
-// ═══════════════════════════════════════
-// UNIVERSAL VAULT MASONRY GRID (PIC + VIDEO)
-// ═══════════════════════════════════════
-function handleVaultUpload(e) {
-  const file = e.target.files[0]; if(!file) return;
-  const meta = document.getElementById('vault-meta-input').value.trim();
-  const reader = new FileReader();
-  reader.onload = ev => {
-    const items = S('universal_vault') || [];
-    items.unshift({ id: Date.now(), src: ev.target.result, type: file.type, meta, date: todayKey() });
-    W('universal_vault', items);
-    document.getElementById('vault-meta-input').value = '';
-    e.target.value = '';
-    renderVaultGrid();
-  };
-  reader.readAsDataURL(file);
-}
-
-function renderVaultGrid() {
-  const grid = document.getElementById('vault-masonry'); if(!grid) return;
-  const items = S('universal_vault') || [];
-  if(!items.length) { grid.innerHTML = '<div class="text-neutral-600 italic p-3 text-xs col-span-full">Universal asset repository completely empty.</div>'; return; }
-  
-  grid.innerHTML = items.map(item => {
-    const isVid = item.type.startsWith('video/');
-    return `
-      <div class="break-inside-avoid bg-surface2 border border-border rounded-lg overflow-hidden cursor-pointer" onclick="openVaultLightbox(${item.id})">
-        ${isVid ? `<div class="aspect-video bg-black flex items-center justify-center text-orange-400 font-sans font-bold text-xs">🎥 Native Video Engine Container</div>` 
-                : `<img src="${esc(item.src)}" class="w-full h-32 object-cover block">`}
-        <div class="p-2 text-[10px] text-neutral-400 font-mono">
-          <div class="truncate text-neutral-200">${esc(item.meta || 'No Context Injected')}</div>
-          <div class="text-[9px] text-neutral-500 mt-1">${item.date}</div>
-        </div>
-      </div>
-    `;
-  }).join('');
-}
-
-function openVaultLightbox(id) {
-  const item = (S('universal_vault') || []).find(x => x.id === id); if(!item) return;
-  selectedVaultAssetId = id;
-  const img = document.getElementById('lb-img'); const vid = document.getElementById('lb-vid');
-  img.classList.add('hidden'); vid.classList.add('hidden'); vid.pause();
-  
-  if(item.type.startsWith('video/')) {
-    vid.src = item.src; vid.classList.remove('hidden');
-  } else {
-    img.src = item.src; img.classList.remove('hidden');
-  }
-  document.getElementById('lb-meta').textContent = `${item.date} · ${item.meta || 'Manual Ref Asset'}`;
-  document.getElementById('lightbox').style.display = 'flex';
-}
-
-function deleteVaultAsset() {
-  if(!selectedVaultAssetId || !confirm("Eradicate asset from local registry safely?")) return;
-  W('universal_vault', (S('universal_vault') || []).filter(x => x.id !== selectedVaultAssetId));
-  document.getElementById('lightbox').style.display = 'none';
-  renderVaultGrid();
-}
-
-// SECTION LOG SYSTEM UTILS
-function addSectionLog(key, inputId, listId) {
-  const inp = document.getElementById(inputId); const text = inp.value.trim(); if(!text) return;
+function addSectionLog(key, inpId, logId) {
+  const inp = document.getElementById(inpId); const text = inp.value.trim(); if(!text) return;
   const logs = S('logs_' + key) || [];
   logs.unshift({ text, time: new Date().toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'}), date: todayKey(), id: Date.now() });
   W('logs_' + key, logs); inp.value = '';
-  renderSectionLog(key, listId);
+  renderLogList(key, logId);
 }
 
-function renderSectionLog(key, listId) {
-  const el = document.getElementById(listId); if(!el) return;
+function addPhysicalLog() {
+  addSectionLog('phy', 'phy-inp', 'phy-log');
+}
+
+function renderLogList(key, logId) {
+  const el = document.getElementById(logId); if(!el) return;
   const logs = S('logs_' + key) || [];
-  if(!logs.length) { el.innerHTML = '<div class="text-neutral-600 italic text-[11px] p-1">Registry clear.</div>'; return; }
-  el.innerHTML = logs.slice(0, 4).map(l => `<div class="log-entry">
-    <div class="log-time">${l.date} · ${l.time}</div>
-    <div class="log-text">${esc(l.text)}</div>
-    <span class="log-del font-sans" onclick="W('logs_${key}',(S('logs_${key}')||[]).filter(x=>x.id!==${l.id})); renderSectionLog('${key}','${listId}')">✕</span>
-  </div>`).join('');
+  el.innerHTML = logs.map(l => `
+    <div class="log-entry">
+      <div class="log-time">${l.date} · ${l.time}</div>
+      <div class="log-text">${l.text.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/\n/g,'<br>')}</div>
+    </div>
+  `).join('');
 }
 
-function addPhysicalLog() { addSectionLog('phy','phy-inp','phy-log'); }
-function generateSubject() { document.getElementById('subject-display').textContent = FRENCH_SUBJECTS[Math.floor(Math.random() * FRENCH_SUBJECTS.length)]; }
-function nav(panel, el) {
-  document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
-  document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
-  document.getElementById('panel-' + panel).classList.add('active'); el.classList.add('active');
-  if(panel === 'history') {
-    const grid = document.getElementById('heatmap'); if(grid) {
-      grid.innerHTML = ''; const snaps = S('snapshots') || {}; const today = new Date(); today.setHours(0,0,0,0);
-      for(let d=0; d<28; d++) {
-        const c = new Date(today); c.setDate(c.getDate() - 27 + d);
-        const k = `${c.getFullYear()}-${String(c.getMonth()+1).padStart(2,'0')}-${String(c.getDate()).padStart(2,'0')}`;
-        const v = snaps[k] || 0; const cell = document.createElement('div'); cell.className = 'cal-cell';
-        cell.style.background = v === 0 ? 'var(--surface3)' : v < 50 ? 'rgba(201,169,110,.3)' : v < 100 ? 'rgba(201,169,110,.6)' : 'var(--gold)';
-        cell.setAttribute('data-tip', `${k}: ${v}%`); grid.appendChild(cell);
-      }
-    }
-    const container = document.getElementById('history-entries'); if(container) {
-      container.innerHTML = (S('logs_central') || []).map(l => `<div class="hist-day"><div class="hist-hd" onclick="this.nextElementSibling.classList.toggle('open')"><span>${l.date} Commit</span><span>▾</span></div><div class="hist-body text-xs font-mono">${esc(l.text)}</div></div>`).join('');
-    }
-  }
-}
-
-function init() {
-  const checkState = getCLState(); W('cl_state', checkState);
-  updateTopbar(); setInterval(updateTopbar, 30000);
-  buildChecklist(); updateMetrics();
-  loadWeeklySyllabus(); buildMemoryMatrix(); buildFrenchStructuralMatrix(); loadTrainingBlueprints(); renderVaultGrid();
-  document.getElementById('conjunctions-box').innerHTML = CONJUNCTIONS.map(c => `<div class="mb-1"><span class="text-sky-400 font-bold">${c.w}</span> <span class="text-neutral-600">→ ${c.m}</span></div>`).join('');
-  ['fr','phy','ipod','nikon','cog'].forEach(k => renderSectionLog(k, k+'-log'));
-}
-document.addEventListener('DOMContentLoaded', init);
+updateTopbar();
+buildChecklist();
+updateMetrics();
+loadWeeklySyllabus();
+buildMemoryMatrix();
+buildFrenchStructuralMatrix();
+buildConjunctions();
+buildExerciseBlueprints();
+['cog','fr','phy','ipod','nikon'].forEach(k => renderLogList(k, k + '-log'));
 </script>
 </body>
 </html>
